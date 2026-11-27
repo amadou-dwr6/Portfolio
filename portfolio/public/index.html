@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%%TITLE%%</title>
+  <meta name="description" content="%%DESCRIPTION%%">
+  <meta name="theme-color" content="#070b12">
+  <link rel="canonical" href="%%URL%%/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="%%TITLE%%">
+  <meta property="og:description" content="%%DESCRIPTION%%">
+  <meta property="og:url" content="%%URL%%/">
+  <meta property="og:image" content="%%IMAGE%%">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="Accueil">
+        <span class="brand__mark" id="brand-mark">&gt;_</span>
+        <span class="brand__name" id="brand-name"></span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Navigation principale">
+        <a href="#about">À propos</a>
+        <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#experience">Parcours</a>
+        <a href="#contact" class="btn btn--sm btn--primary">Contact</a>
+      </nav>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="status" id="hero-status" hidden><span class="status__dot"></span><span></span></p>
+          <p class="eyebrow mono">// <span id="hero-title"></span></p>
+          <h1 class="hero__name" id="hero-name"><span class="skeleton"></span></h1>
+          <p class="hero__tagline" id="hero-tagline"></p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">Voir mes projets
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#contact" class="btn btn--ghost">Me contacter</a>
+            <a href="#" class="btn btn--ghost" id="hero-cv" hidden target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>CV</a>
+          </div>
+          <ul class="socials" id="hero-socials" aria-label="Réseaux"></ul>
+        </div>
+
+        <div class="terminal" aria-label="Terminal décoratif">
+          <div class="terminal__bar">
+            <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
+            <span class="terminal__title mono" id="term-title">~/portfolio — zsh</span>
+          </div>
+          <pre class="terminal__body mono" id="terminal" aria-live="off"></pre>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats" id="stats">
+          <div><dt>Années d'expérience</dt><dd id="stat-years">–</dd></div>
+          <div><dt>Projets réalisés</dt><dd id="stat-projects">–</dd></div>
+          <div><dt>Certifications</dt><dd id="stat-certs">–</dd></div>
+          <div><dt>Domaines d'expertise</dt><dd id="stat-domains">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">01.</span>
+          <h2>À propos</h2>
+        </header>
+        <div class="about reveal">
+          <div class="about__bio" id="about-bio"></div>
+          <aside class="about__card">
+            <div class="about__avatar" id="about-avatar"></div>
+            <ul class="about__facts" id="about-facts"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">02.</span>
+          <h2>Compétences</h2>
+        </header>
+        <div class="skills" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">03.</span>
+          <h2>Projets</h2>
+        </header>
+        <div class="filters reveal" id="filters" role="tablist" aria-label="Filtrer les projets"></div>
+        <div class="projects" id="projects-grid"></div>
+        <p class="empty" id="projects-empty" hidden>Aucun projet dans cette catégorie pour le moment.</p>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">04.</span>
+          <h2>Certifications</h2>
+        </header>
+        <div class="certs" id="certs-grid"></div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">05.</span>
+          <h2>Parcours</h2>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__num mono">06.</span>
+          <h2>Contact</h2>
+        </header>
+        <div class="contact reveal">
+          <div class="contact__intro">
+            <h3>Travaillons ensemble</h3>
+            <p>Un projet d'audit, une architecture réseau à sécuriser ou une opportunité ? Écrivez-moi : je réponds généralement sous 48 heures.</p>
+            <ul class="contact__list" id="contact-list"></ul>
+          </div>
+          <form class="form" id="contact-form" novalidate>
+            <div class="form__row">
+              <label>Nom<input name="name" required maxlength="100" autocomplete="name"></label>
+              <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+            </div>
+            <label>Objet<input name="subject" maxlength="160"></label>
+            <label>Message<textarea name="message" rows="6" required minlength="10" maxlength="5000"></textarea></label>
+            <label class="hp" aria-hidden="true">Site web<input name="website" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn--primary" type="submit">Envoyer le message
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7-8-1z"/></svg></button>
+            <p class="form__status" id="contact-status" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="mono">© <span id="year"></span> <span id="footer-name"></span>. Tous droits réservés.</p>
+      <a href="#top" class="mono footer__top">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <article class="modal__card">
+      <button class="modal__close" id="modal-close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal__media" id="modal-media"></div>
+      <div class="modal__content">
+        <p class="eyebrow mono" id="modal-meta"></p>
+        <h3 id="modal-title"></h3>
+        <ul class="tags" id="modal-tags"></ul>
+        <div class="prose" id="modal-desc"></div>
+        <div class="modal__links" id="modal-links"></div>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

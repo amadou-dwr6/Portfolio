@@ -1,0 +1,14 @@
+services:
+  portfolio:
+    build: .
+    container_name: portfolio
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+    ports:
+      - "127.0.0.1:3000:3000"   # exposé uniquement en local : placez Nginx/Caddy devant
+    volumes:
+      - portfolio-data:/data
+volumes:
+  portfolio-data:

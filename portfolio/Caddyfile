@@ -1,0 +1,4 @@
+# Caddy obtient et renouvelle automatiquement le certificat HTTPS (Let's Encrypt).
+{$DOMAIN} {
+	reverse_proxy portfolio:3000
+}

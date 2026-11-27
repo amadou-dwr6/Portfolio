@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — Portfolio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Connexion -->
+  <section class="login" id="login" hidden>
+    <form class="login__card" id="login-form">
+      <div class="login__logo">&gt;_</div>
+      <h1>Espace administrateur</h1>
+      <p class="muted">Connectez-vous pour gérer votre portfolio.</p>
+      <label class="field">Mot de passe
+        <input type="password" name="password" autocomplete="current-password" required autofocus>
+      </label>
+      <button class="btn btn--primary btn--block" type="submit">Se connecter</button>
+      <p class="login__error" id="login-error" role="alert"></p>
+      <a class="muted small" href="/">← Retour au site</a>
+    </form>
+  </section>
+
+  <!-- Application -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand"><span class="logo">&gt;_</span><div><strong>Portfolio</strong><small>Administration</small></div></div>
+      <nav class="sidebar__nav" id="sidebar-nav">
+        <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Tableau de bord</a>
+        <a href="#projects" data-view="projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets</a>
+        <a href="#profile" data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
+        <a href="#skills" data-view="skills"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Compétences</a>
+        <a href="#certifications" data-view="certifications"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13L17 22l-5-3-5 3 1.5-9"/></svg>Certifications</a>
+        <a href="#experience" data-view="experience"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Parcours</a>
+        <a href="#messages" data-view="messages"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>Messages <span class="pill" id="unread-pill" hidden></span></a>
+        <a href="#settings" data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Paramètres</a>
+      </nav>
+      <div class="sidebar__foot">
+        <a class="btn btn--ghost btn--block" href="/" target="_blank" rel="noopener">Voir le site ↗</a>
+        <button class="btn btn--text btn--block" id="logout">Se déconnecter</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 id="view-title">Tableau de bord</h1>
+        <div class="topbar__actions" id="view-actions"></div>
+      </header>
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <!-- Éditeur de projet -->
+  <dialog class="drawer" id="project-dialog">
+    <form class="drawer__panel" id="project-form" novalidate>
+      <header class="drawer__head">
+        <h2 id="project-dialog-title">Nouveau projet</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="drawer__body">
+        <label class="field">Titre *<input name="title" required maxlength="140" placeholder="Ex. Déploiement d'un SOC Wazuh"></label>
+        <div class="grid-2">
+          <label class="field">Catégorie<select name="category" id="category-select"></select></label>
+          <label class="field">Date (mois)<input name="date" type="month"></label>
+        </div>
+        <label class="field">Résumé <span class="hint">affiché sur la carte · 300 caractères max</span>
+          <textarea name="summary" rows="2" maxlength="300"></textarea></label>
+        <label class="field">Description détaillée <span class="hint">une ligne vide = nouveau paragraphe · « - » en début de ligne = liste</span>
+          <textarea name="description" rows="10" maxlength="15000"></textarea></label>
+        <label class="field">Technologies / mots-clés <span class="hint">séparés par des virgules</span>
+          <input name="tags" placeholder="pfSense, VLAN, Wazuh, Python"></label>
+        <div class="field">Image de couverture
+          <div class="upload" id="project-image">
+            <div class="upload__preview"></div>
+            <div class="upload__actions">
+              <label class="btn btn--ghost btn--sm">Choisir une image<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+              <button type="button" class="btn btn--text btn--sm" data-clear>Retirer</button>
+              <span class="hint">PNG, JPEG ou WebP · redimensionnée automatiquement</span>
+            </div>
+            <input type="hidden" name="image">
+          </div>
+        </div>
+        <div class="grid-2">
+          <label class="field">Lien du code source<input name="repo" type="url" placeholder="https://github.com/…"></label>
+          <label class="field">Lien de démo / article<input name="demo" type="url" placeholder="https://…"></label>
+        </div>
+        <label class="field">Identifiant d'URL (slug) <span class="hint">facultatif, généré depuis le titre</span>
+          <input name="slug" maxlength="80"></label>
+        <div class="switches">
+          <label class="switch"><input type="checkbox" name="published" checked><span></span>Publié sur le site</label>
+          <label class="switch"><input type="checkbox" name="featured"><span></span>Mettre à la une</label>
+        </div>
+      </div>
+      <footer class="drawer__foot">
+        <button type="button" class="btn btn--ghost" data-close>Annuler</button>
+        <button type="submit" class="btn btn--primary">Enregistrer</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmation -->
+  <dialog class="confirm" id="confirm-dialog">
+    <form method="dialog" class="confirm__card">
+      <h3 id="confirm-title">Confirmer</h3>
+      <p class="muted" id="confirm-text"></p>
+      <div class="confirm__actions">
+        <button value="cancel" class="btn btn--ghost">Annuler</button>
+        <button value="ok" class="btn btn--danger" id="confirm-ok">Supprimer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "profile": {
+    "name": "Prénom Nom",
+    "title": "Ingénieur Cybersécurité & Réseaux",
+    "tagline": "Je conçois, sécurise et supervise des infrastructures réseau résilientes — du pare-feu au SOC.",
+    "bio": "Passionné par la sécurité offensive et défensive, j'accompagne les organisations dans la protection de leurs systèmes d'information : architecture réseau segmentée, durcissement des systèmes, détection d'intrusions et réponse aux incidents.\n\nMon approche est pragmatique : comprendre le métier, cartographier les risques, puis déployer des solutions mesurables et documentées. Je pratique régulièrement les CTF pour garder un regard d'attaquant sur les défenses que je construis.",
+    "location": "Dakar, Sénégal",
+    "email": "contact@exemple.com",
+    "phone": "",
+    "availability": "Disponible pour de nouvelles missions",
+    "yearsExperience": 4,
+    "avatar": "",
+    "cv": "",
+    "languages": "Français, Anglais",
+    "links": {
+      "github": "https://github.com/",
+      "linkedin": "https://www.linkedin.com/",
+      "twitter": "",
+      "tryhackme": "https://tryhackme.com/",
+      "hackthebox": "",
+      "rootme": "",
+      "website": ""
+    }
+  },
+  "skills": [
+    { "name": "Cybersécurité", "items": [
+      { "name": "Tests d'intrusion (Web / AD)", "level": 85 },
+      { "name": "SIEM / SOC (Wazuh, ELK)", "level": 80 },
+      { "name": "Analyse de vulnérabilités", "level": 85 },
+      { "name": "Réponse aux incidents", "level": 70 }
+    ]},
+    { "name": "Réseaux", "items": [
+      { "name": "Routage & commutation (Cisco)", "level": 85 },
+      { "name": "Pare-feu (pfSense, Fortinet)", "level": 80 },
+      { "name": "VPN (IPsec, WireGuard)", "level": 80 },
+      { "name": "Supervision (Zabbix, Grafana)", "level": 75 }
+    ]},
+    { "name": "Systèmes & Cloud", "items": [
+      { "name": "Linux (Debian, RHEL)", "level": 90 },
+      { "name": "Windows Server / Active Directory", "level": 80 },
+      { "name": "Docker & virtualisation", "level": 75 },
+      { "name": "AWS / Azure", "level": 60 }
+    ]},
+    { "name": "Automatisation", "items": [
+      { "name": "Python", "level": 80 },
+      { "name": "Bash / PowerShell", "level": 80 },
+      { "name": "Ansible", "level": 70 },
+      { "name": "Git & CI/CD", "level": 70 }
+    ]}
+  ],
+  "certifications": [
+    { "name": "CCNA", "issuer": "Cisco", "date": "2023", "status": "Obtenue", "credentialId": "", "url": "" },
+    { "name": "Security+", "issuer": "CompTIA", "date": "2024", "status": "Obtenue", "credentialId": "", "url": "" },
+    { "name": "eJPT", "issuer": "INE Security", "date": "2024", "status": "Obtenue", "credentialId": "", "url": "" },
+    { "name": "OSCP", "issuer": "OffSec", "date": "2026", "status": "En cours", "credentialId": "", "url": "" }
+  ],
+  "experience": [
+    { "role": "Ingénieur Sécurité & Réseaux", "org": "Entreprise X", "location": "Dakar", "start": "2023", "end": "Aujourd'hui", "type": "Expérience",
+      "description": "Conception d'une architecture réseau segmentée multi-sites.\nDéploiement et exploitation d'un SOC basé sur Wazuh.\nAudits de sécurité internes et plans de remédiation." },
+    { "role": "Administrateur Systèmes & Réseaux", "org": "Entreprise Y", "location": "Dakar", "start": "2021", "end": "2023", "type": "Expérience",
+      "description": "Administration de 150+ serveurs Linux et Windows.\nMise en place de la supervision Zabbix et des sauvegardes." },
+    { "role": "Master Sécurité des Systèmes d'Information", "org": "Université", "location": "", "start": "2019", "end": "2021", "type": "Formation",
+      "description": "Cryptographie, sécurité réseau, forensic, gouvernance (ISO 27001)." }
+  ],
+  "projects": [
+    {
+      "id": "demo-soc", "title": "SOC open-source avec Wazuh & ELK", "slug": "soc-open-source-wazuh-elk",
+      "category": "Cybersécurité",
+      "summary": "Mise en place d'un centre de supervision de la sécurité : collecte des journaux, règles de détection et tableaux de bord.",
+      "description": "Contexte : une PME sans visibilité sur les événements de sécurité de son parc.\n\nRéalisations :\n- Déploiement de Wazuh Manager et d'agents sur 80 postes et serveurs\n- Intégration de Suricata pour la détection réseau\n- Règles personnalisées alignées sur MITRE ATT&CK\n- Tableaux de bord Kibana et alertes vers Slack\n\nRésultat : temps moyen de détection réduit de plusieurs jours à moins d'une heure.",
+      "tags": ["Wazuh", "ELK", "Suricata", "MITRE ATT&CK"], "image": "", "repo": "", "demo": "",
+      "date": "2025-06", "featured": true, "published": true, "createdAt": "2025-06-01T00:00:00.000Z", "updatedAt": "2025-06-01T00:00:00.000Z"
+    },
+    {
+      "id": "demo-net", "title": "Architecture réseau segmentée multi-sites", "slug": "architecture-reseau-segmentee",
+      "category": "Réseau",
+      "summary": "Refonte complète du réseau : VLAN, pare-feu pfSense en haute disponibilité et VPN site-à-site.",
+      "description": "Objectif : isoler les flux critiques et sécuriser l'interconnexion de trois sites.\n\n- Segmentation en 8 VLAN (utilisateurs, serveurs, VoIP, invités, administration…)\n- Cluster pfSense CARP avec règles de filtrage au moindre privilège\n- Tunnels IPsec site-à-site et accès nomade WireGuard\n- Documentation et schémas d'architecture livrés au client",
+      "tags": ["pfSense", "VLAN", "IPsec", "WireGuard", "Cisco"], "image": "", "repo": "", "demo": "",
+      "date": "2024-11", "featured": true, "published": true, "createdAt": "2024-11-01T00:00:00.000Z", "updatedAt": "2024-11-01T00:00:00.000Z"
+    },
+    {
+      "id": "demo-pentest", "title": "Test d'intrusion d'une application web", "slug": "test-intrusion-application-web",
+      "category": "Cybersécurité",
+      "summary": "Audit boîte grise selon l'OWASP Top 10 avec rapport exécutif et technique.",
+      "description": "- Cartographie de la surface d'attaque et reconnaissance\n- Découverte d'une injection SQL, d'un IDOR et d'une mauvaise configuration CORS\n- Preuves de concept et notation CVSS\n- Rapport avec plan de remédiation priorisé, puis contre-audit",
+      "tags": ["OWASP", "Burp Suite", "Pentest", "CVSS"], "image": "", "repo": "", "demo": "",
+      "date": "2024-05", "featured": false, "published": true, "createdAt": "2024-05-01T00:00:00.000Z", "updatedAt": "2024-05-01T00:00:00.000Z"
+    },
+    {
+      "id": "demo-ansible", "title": "Automatisation du durcissement Linux", "slug": "automatisation-durcissement-linux",
+      "category": "Systèmes",
+      "summary": "Playbooks Ansible appliquant les recommandations CIS sur l'ensemble du parc.",
+      "description": "- Rôles Ansible idempotents (SSH, auditd, sysctl, comptes, journalisation)\n- Contrôle de conformité automatisé avec Lynis et OpenSCAP\n- Pipeline CI qui teste les rôles dans des conteneurs",
+      "tags": ["Ansible", "CIS", "Linux", "CI/CD"], "image": "", "repo": "https://github.com/", "demo": "",
+      "date": "2023-09", "featured": false, "published": true, "createdAt": "2023-09-01T00:00:00.000Z", "updatedAt": "2023-09-01T00:00:00.000Z"
+    }
+  ],
+  "messages": [],
+  "auth": {}
+}
